@@ -1,0 +1,65 @@
+{
+  "goal": "Look up member 12345 and read their current savings balance.",
+  "target": "http://127.0.0.1:8000/login",
+  "model": "gpt-4o",
+  "status": "blocked",
+  "outputs": [],
+  "stop_reason": "policy violation (path_not_allowlisted): '/members/12345' is not under any allowed path prefix ['/login', '/search']",
+  "steps": [
+    {
+      "step_index": 0,
+      "observation_url": "http://127.0.0.1:8000/search",
+      "observation_title": "Core Teller System - Member Search",
+      "tool": "type_text",
+      "arguments": {
+        "ref": 1,
+        "text": "12345",
+        "reason": "Entering the member ID to search for the member details, including their savings balance."
+      },
+      "model_reasoning": "Entering the member ID to search for the member details, including their savings balance.",
+      "target_element": {
+        "ref": 1,
+        "kind": "control",
+        "tag": "input",
+        "type": "text",
+        "name": "member_id",
+        "id": "",
+        "text": "",
+        "value": "",
+        "label": "",
+        "context": "Member ID:",
+        "options": null
+      },
+      "action_ok": true,
+      "action_detail": "",
+      "screenshot_path": "/Users/aryan/Downloads/Bank AI Agent Automation/evidence/discovery-run/20260814-005959/step-00.png"
+    },
+    {
+      "step_index": 1,
+      "observation_url": "http://127.0.0.1:8000/search",
+      "observation_title": "Core Teller System - Member Search",
+      "tool": "click",
+      "arguments": {
+        "ref": 2,
+        "reason": "Clicking the 'Search' button to locate the member with ID 12345 and access their account details, including the savings balance."
+      },
+      "model_reasoning": "Clicking the 'Search' button to locate the member with ID 12345 and access their account details, including the savings balance.",
+      "target_element": {
+        "ref": 2,
+        "kind": "control",
+        "tag": "input",
+        "type": "submit",
+        "name": "",
+        "id": "",
+        "text": "Search",
+        "value": "Search",
+        "label": "",
+        "context": "",
+        "options": null
+      },
+      "action_ok": true,
+      "action_detail": "",
+      "screenshot_path": "/Users/aryan/Downloads/Bank AI Agent Automation/evidence/discovery-run/20260814-005959/step-01.png"
+    }
+  ]
+}

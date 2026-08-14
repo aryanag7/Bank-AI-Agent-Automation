@@ -1,0 +1,21 @@
+<html>
+<head><title>Core Teller System - Login</title></head>
+<body>
+<table border="0" cellpadding="4" cellspacing="0" width="400">
+<tr><td colspan="2"><h2>Core Teller System</h2></td></tr>
+{% if error %}
+<tr><td colspan="2"><font color="red">{{ error }}</font></td></tr>
+{% endif %}
+<tr><td colspan="2">
+<form method="post" action="/login">
+<input type="hidden" name="next" value="{{ next }}">
+<table border="0" cellpadding="2">
+<tr><td>Username:</td><td><input type="text" name="username"></td></tr>
+<tr><td>Password:</td><td><input type="password" name="password"></td></tr>
+<tr><td colspan="2" align="right"><input type="submit" value="Log In"></td></tr>
+</table>
+</form>
+</td></tr>
+</table>
+</body>
+</html>

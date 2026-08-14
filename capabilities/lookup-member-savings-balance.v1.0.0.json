@@ -1,0 +1,118 @@
+{
+  "schema_version": "1.0",
+  "id": "lookup-member-savings-balance",
+  "name": "Look Up Member Savings Balance",
+  "version": "1.0.0",
+  "description": "Search for a member by ID and read their current savings balance.",
+  "target": {
+    "app_id": "mock-bank-core-teller",
+    "entry_path": "/search"
+  },
+  "risk_level": "safe",
+  "input_params": [
+    {
+      "name": "member_id",
+      "type": "string",
+      "description": "Value typed into Member ID.",
+      "required": true,
+      "example": "12345"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "savings_balance",
+      "type": "string",
+      "description": "Value of Savings Balance, read from the page."
+    }
+  ],
+  "steps": [
+    {
+      "step_id": "step-1",
+      "action": "fill",
+      "description": "Fill Member ID with {member_id}.",
+      "locator": {
+        "primary": {
+          "kind": "css",
+          "value": "input[name=\"member_id\"]",
+          "robustness_note": "Attribute-based on the form field's name; survives layout/markup reshuffles as long as the field keeps its name."
+        },
+        "fallbacks": [
+          {
+            "kind": "position",
+            "value": ":nth-match(a[href], button, input:not([type=hidden]), select, textarea, 2)",
+            "robustness_note": "Last-resort positional fallback (element order among interactive controls); brittle to any layout/ordering change — tried only if every other candidate fails."
+          }
+        ]
+      },
+      "input_param": "member_id",
+      "literal_value": null,
+      "output_field": null,
+      "checkpoint": null,
+      "risky": false
+    },
+    {
+      "step_id": "step-2",
+      "action": "click",
+      "description": "Click Search.",
+      "locator": {
+        "primary": {
+          "kind": "css",
+          "value": "input[type=\"submit\"][value=\"Search\"]",
+          "robustness_note": "Matches the button's own value/label; breaks only if that copy changes."
+        },
+        "fallbacks": [
+          {
+            "kind": "text",
+            "value": "Search",
+            "robustness_note": "Falls back to visible text if the primary attribute disappears."
+          },
+          {
+            "kind": "position",
+            "value": ":nth-match(a[href], button, input:not([type=hidden]), select, textarea, 3)",
+            "robustness_note": "Last-resort positional fallback (element order among interactive controls); brittle to any layout/ordering change — tried only if every other candidate fails."
+          }
+        ]
+      },
+      "input_param": null,
+      "literal_value": null,
+      "output_field": null,
+      "checkpoint": null,
+      "risky": false
+    },
+    {
+      "step_id": "step-3",
+      "action": "extract",
+      "description": "Read Savings Balance into output `savings_balance`.",
+      "locator": {
+        "primary": {
+          "kind": "text",
+          "value": "Savings Balance",
+          "robustness_note": "Located by matching its row label in a 2-cell label/value table row — this app's convention for read-only fields. Breaks if the label copy changes."
+        },
+        "fallbacks": [
+          {
+            "kind": "text",
+            "value": "Savings Balance\t$8942.50",
+            "robustness_note": "Falls back to the full row text if the label alone stops matching uniquely."
+          }
+        ]
+      },
+      "input_param": null,
+      "literal_value": null,
+      "output_field": "savings_balance",
+      "checkpoint": null,
+      "risky": false
+    }
+  ],
+  "success_checkpoint": {
+    "description": "Final page URL path is '/members/{member_id}' and outputs [savings_balance] were read without error.",
+    "url_path_template": "/members/{member_id}"
+  },
+  "provenance": {
+    "discovery_run_id": "20260813-203723",
+    "discovery_transcript_path": "evidence/discovery-run/20260813-203723/transcript.json",
+    "recorded_at": "2026-08-14T05:08:27.708803+00:00",
+    "model": "gpt-4o",
+    "distilled_by": "rule_based"
+  }
+}

@@ -1,0 +1,1 @@
+{"ts": "2026-08-14T04:59:28.056950+00:00", "run_id": "20260814-005927", "run_type": "replay", "subject": "lookup-member-savings-balance", "step": "checkpoint", "action": "outcome", "result": "blocked:path_not_allowlisted", "reasoning": "", "detail": "'/members/{member_id}' is not under any allowed path prefix ['/login', '/search']"}

@@ -1,0 +1,25 @@
+{
+  "capability_id": "lookup-member-savings-balance",
+  "capability_version": "1.0.0",
+  "step_outcomes": [
+    {
+      "step_id": "step-1",
+      "action": "fill",
+      "locator_used": "css:input[name=\"member_id\"]",
+      "kind": "ok",
+      "detail": ""
+    },
+    {
+      "step_id": "step-2",
+      "action": "click",
+      "locator_used": "css:input[type=\"submit\"][value=\"Search\"]",
+      "kind": "ok",
+      "detail": ""
+    }
+  ],
+  "outcome": {
+    "status": "business_outcome",
+    "outcome": "member_not_found",
+    "detail": "New Search\n\nNo Such Member\n\nNo member record was found for ID \"99•99\". Check the ID and try again."
+  }
+}

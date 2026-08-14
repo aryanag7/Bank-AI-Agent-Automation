@@ -1,0 +1,14 @@
+{
+  "request_id": "20260814-003916-9ccd19",
+  "run_type": "replay",
+  "subject": "lookup-member-savings-balance",
+  "step_id": "step-3",
+  "reason": "locator_resolution_failed",
+  "detail": "All locator candidates failed:\ntext:Savings Balance -> no matching row among 0 label/value rows on the page\ntext:Savings Balance\t$8942.50 -> no matching row among 0 label/value rows on the page",
+  "screenshot_path": "/Users/aryan/Downloads/Bank AI Agent Automation/evidence/interventions/20260814-003916-9ccd19_screenshot.png",
+  "dom_snapshot_path": "/Users/aryan/Downloads/Bank AI Agent Automation/evidence/interventions/20260814-003916-9ccd19_dom_snapshot.html",
+  "created_at": "2026-08-14T04:39:16.614156+00:00",
+  "status": "resumed",
+  "resume_notes": "Clicked 'Acknowledge and Continue' on the live page.",
+  "resumed_at": "2026-08-14T04:39:16.656166+00:00"
+}

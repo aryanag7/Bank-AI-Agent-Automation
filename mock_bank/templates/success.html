@@ -1,0 +1,13 @@
+<html>
+<head><title>Core Teller System - Account Opened</title></head>
+<body>
+<p><a href="/members/{{ member.member_id }}">Back to Member</a> | <a href="/search">New Search</a></p>
+<h2>Sub-Account Opened</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><td>Member</td><td>{{ member.full_name }} ({{ member.member_id }})</td></tr>
+<tr><td>New Account Number</td><td>{{ account_number }}</td></tr>
+<tr><td>Account Type</td><td>{{ account_type }}</td></tr>
+<tr><td>Initial Deposit</td><td>${{ initial_deposit }}</td></tr>
+</table>
+</body>
+</html>

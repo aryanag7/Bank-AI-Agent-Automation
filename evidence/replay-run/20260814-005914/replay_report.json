@@ -1,0 +1,47 @@
+{
+  "capability_id": "open-member-subaccount",
+  "capability_version": "1.0.0",
+  "step_outcomes": [
+    {
+      "step_id": "step-1",
+      "action": "fill",
+      "locator_used": "css:input[name=\"member_id\"]",
+      "kind": "ok",
+      "detail": ""
+    },
+    {
+      "step_id": "step-2",
+      "action": "click",
+      "locator_used": "css:input[type=\"submit\"][value=\"Search\"]",
+      "kind": "ok",
+      "detail": ""
+    },
+    {
+      "step_id": "step-3",
+      "action": "click",
+      "locator_used": "text:Open New Sub-Account",
+      "kind": "ok",
+      "detail": ""
+    },
+    {
+      "step_id": "step-4",
+      "action": "fill",
+      "locator_used": "css:input[name=\"initial_deposit\"]",
+      "kind": "ok",
+      "detail": ""
+    },
+    {
+      "step_id": "step-5",
+      "action": "click",
+      "locator_used": "css:input[type=\"submit\"][value=\"Continue\"]",
+      "kind": "ok",
+      "detail": ""
+    }
+  ],
+  "outcome": {
+    "status": "blocked",
+    "reason": "risky_step_requires_approval",
+    "step_id": "step-6",
+    "detail": "step step-6 (Click Confirm and Open Account.) is marked risky and this replay was not given approve_risky=True; refusing to perform an irreversible action unattended."
+  }
+}

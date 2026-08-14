@@ -1,0 +1,34 @@
+{
+  "capability_id": "lookup-member-savings-balance",
+  "capability_version": "1.0.0",
+  "step_outcomes": [
+    {
+      "step_id": "step-1",
+      "action": "fill",
+      "locator_used": "css:input[name=\"member_id\"]",
+      "kind": "ok",
+      "detail": ""
+    },
+    {
+      "step_id": "step-2",
+      "action": "click",
+      "locator_used": "css:input[type=\"submit\"][value=\"Search\"]",
+      "kind": "recovered",
+      "detail": "navigation exceeded 5000ms; recovered on retry within 15000ms (treated as transient slowness, not a failure)"
+    },
+    {
+      "step_id": "step-3",
+      "action": "extract",
+      "locator_used": "text:Savings Balance",
+      "kind": "ok",
+      "detail": "$8942.50"
+    }
+  ],
+  "outcome": {
+    "status": "success",
+    "outputs": {
+      "savings_balance": "$8942.50"
+    },
+    "checkpoint_detail": "URL path matched '/members/12345'"
+  }
+}

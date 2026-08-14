@@ -1,0 +1,18 @@
+<html>
+<head><title>Core Teller System - Admin: Fault Injection</title></head>
+<body>
+<h2>Fault Injection (test harness only)</h2>
+<p>Current mode: <b>{{ current }}</b></p>
+<form method="post" action="/admin/fault">
+<select name="mode">
+{% for m in modes %}
+<option value="{{ m }}" {% if m == current %}selected{% endif %}>{{ m }}</option>
+{% endfor %}
+</select>
+<input type="submit" value="Set Mode">
+</form>
+<form method="post" action="/admin/reset">
+<input type="submit" value="Reset Data + Sessions">
+</form>
+</body>
+</html>

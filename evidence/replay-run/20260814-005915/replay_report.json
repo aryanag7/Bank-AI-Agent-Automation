@@ -1,0 +1,62 @@
+{
+  "capability_id": "open-member-subaccount",
+  "capability_version": "1.0.0",
+  "step_outcomes": [
+    {
+      "step_id": "step-1",
+      "action": "fill",
+      "locator_used": "css:input[name=\"member_id\"]",
+      "kind": "ok",
+      "detail": ""
+    },
+    {
+      "step_id": "step-2",
+      "action": "click",
+      "locator_used": "css:input[type=\"submit\"][value=\"Search\"]",
+      "kind": "ok",
+      "detail": ""
+    },
+    {
+      "step_id": "step-3",
+      "action": "click",
+      "locator_used": "text:Open New Sub-Account",
+      "kind": "ok",
+      "detail": ""
+    },
+    {
+      "step_id": "step-4",
+      "action": "fill",
+      "locator_used": "css:input[name=\"initial_deposit\"]",
+      "kind": "ok",
+      "detail": ""
+    },
+    {
+      "step_id": "step-5",
+      "action": "click",
+      "locator_used": "css:input[type=\"submit\"][value=\"Continue\"]",
+      "kind": "ok",
+      "detail": ""
+    },
+    {
+      "step_id": "step-6",
+      "action": "click",
+      "locator_used": "css:input[type=\"submit\"][value=\"Confirm and Open Account\"]",
+      "kind": "ok",
+      "detail": ""
+    },
+    {
+      "step_id": "step-7",
+      "action": "extract",
+      "locator_used": "text:New Account Number",
+      "kind": "ok",
+      "detail": "SUB-90001"
+    }
+  ],
+  "outcome": {
+    "status": "success",
+    "outputs": {
+      "new_account_number": "SUB-90001"
+    },
+    "checkpoint_detail": "URL path matched '/members/12345/open-subaccount/confirm'"
+  }
+}

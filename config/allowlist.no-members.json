@@ -1,0 +1,7 @@
+{
+  "mock-bank-core-teller": {
+    "allowed_path_prefixes": ["/login", "/search"],
+    "allowed_action_types": ["click", "fill", "select_option", "extract"],
+    "require_approval_for_risky_steps": true
+  }
+}

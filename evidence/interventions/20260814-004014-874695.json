@@ -1,0 +1,14 @@
+{
+  "request_id": "20260814-004014-874695",
+  "run_type": "discovery",
+  "subject": "Look up member 12345 and read their current savings balance.",
+  "step_id": "1",
+  "reason": "forced_escalation_for_demo",
+  "detail": "test harness forced an escalation at this step (--force-escalate-after)",
+  "screenshot_path": "/Users/aryan/Downloads/Bank AI Agent Automation/evidence/interventions/20260814-004014-874695_screenshot.png",
+  "dom_snapshot_path": "/Users/aryan/Downloads/Bank AI Agent Automation/evidence/interventions/20260814-004014-874695_dom_snapshot.html",
+  "created_at": "2026-08-14T04:40:14.344501+00:00",
+  "status": "resumed",
+  "resume_notes": "Reviewed the live page, looks fine, continue.",
+  "resumed_at": "2026-08-14T04:41:20.474308+00:00"
+}

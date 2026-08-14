@@ -1,0 +1,23 @@
+<html>
+<head><title>Core Teller System - Open Sub-Account</title></head>
+<body>
+<p><a href="/members/{{ member.member_id }}">Back to Member</a></p>
+<h2>Open New Sub-Account for {{ member.full_name }} ({{ member.member_id }})</h2>
+{% if error %}
+<p><font color="red">{{ error }}</font></p>
+{% endif %}
+<form method="post" action="/members/{{ member.member_id }}/open-subaccount">
+<table border="0" cellpadding="2">
+<tr><td>Account Type:</td><td>
+<select name="account_type">
+<option value="Savings" {% if account_type == "Savings" %}selected{% endif %}>Savings</option>
+<option value="Checking" {% if account_type == "Checking" %}selected{% endif %}>Checking</option>
+<option value="CD" {% if account_type == "CD" %}selected{% endif %}>Certificate of Deposit</option>
+</select>
+</td></tr>
+<tr><td>Initial Deposit ($):</td><td><input type="text" name="initial_deposit" value="{{ initial_deposit }}"></td></tr>
+<tr><td colspan="2" align="right"><input type="submit" value="Continue"></td></tr>
+</table>
+</form>
+</body>
+</html>

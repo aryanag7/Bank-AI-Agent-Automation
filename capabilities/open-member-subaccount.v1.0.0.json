@@ -1,0 +1,231 @@
+{
+  "schema_version": "1.0",
+  "id": "open-member-subaccount",
+  "name": "Open Member Sub-Account",
+  "version": "1.0.0",
+  "description": "Open a new sub-account for a member and report the new account number.",
+  "target": {
+    "app_id": "mock-bank-core-teller",
+    "entry_path": "/search"
+  },
+  "risk_level": "risky",
+  "input_params": [
+    {
+      "name": "member_id",
+      "type": "string",
+      "description": "Value typed into Member ID.",
+      "required": true,
+      "example": "12345"
+    },
+    {
+      "name": "initial_deposit",
+      "type": "string",
+      "description": "Value typed into Initial Deposit ($).",
+      "required": true,
+      "example": "100"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "new_account_number",
+      "type": "string",
+      "description": "Value of New Account Number, read from the page."
+    }
+  ],
+  "steps": [
+    {
+      "step_id": "step-1",
+      "action": "fill",
+      "description": "Fill Member ID with {member_id}.",
+      "locator": {
+        "primary": {
+          "kind": "css",
+          "value": "input[name=\"member_id\"]",
+          "robustness_note": "Attribute-based on the form field's name; survives layout/markup reshuffles as long as the field keeps its name."
+        },
+        "fallbacks": [
+          {
+            "kind": "position",
+            "value": ":nth-match(a[href], button, input:not([type=hidden]), select, textarea, 2)",
+            "robustness_note": "Last-resort positional fallback (element order among interactive controls); brittle to any layout/ordering change — tried only if every other candidate fails."
+          }
+        ]
+      },
+      "input_param": "member_id",
+      "literal_value": null,
+      "output_field": null,
+      "checkpoint": null,
+      "risky": false
+    },
+    {
+      "step_id": "step-2",
+      "action": "click",
+      "description": "Click Search.",
+      "locator": {
+        "primary": {
+          "kind": "css",
+          "value": "input[type=\"submit\"][value=\"Search\"]",
+          "robustness_note": "Matches the button's own value/label; breaks only if that copy changes."
+        },
+        "fallbacks": [
+          {
+            "kind": "text",
+            "value": "Search",
+            "robustness_note": "Falls back to visible text if the primary attribute disappears."
+          },
+          {
+            "kind": "position",
+            "value": ":nth-match(a[href], button, input:not([type=hidden]), select, textarea, 3)",
+            "robustness_note": "Last-resort positional fallback (element order among interactive controls); brittle to any layout/ordering change — tried only if every other candidate fails."
+          }
+        ]
+      },
+      "input_param": null,
+      "literal_value": null,
+      "output_field": null,
+      "checkpoint": null,
+      "risky": false
+    },
+    {
+      "step_id": "step-3",
+      "action": "click",
+      "description": "Click Open New Sub-Account.",
+      "locator": {
+        "primary": {
+          "kind": "text",
+          "value": "Open New Sub-Account",
+          "robustness_note": "Exact visible text match; breaks if the copy changes."
+        },
+        "fallbacks": [
+          {
+            "kind": "position",
+            "value": ":nth-match(a[href], button, input:not([type=hidden]), select, textarea, 3)",
+            "robustness_note": "Last-resort positional fallback (element order among interactive controls); brittle to any layout/ordering change — tried only if every other candidate fails."
+          }
+        ]
+      },
+      "input_param": null,
+      "literal_value": null,
+      "output_field": null,
+      "checkpoint": null,
+      "risky": false
+    },
+    {
+      "step_id": "step-4",
+      "action": "fill",
+      "description": "Fill Initial Deposit ($) with {initial_deposit}.",
+      "locator": {
+        "primary": {
+          "kind": "css",
+          "value": "input[name=\"initial_deposit\"]",
+          "robustness_note": "Attribute-based on the form field's name; survives layout/markup reshuffles as long as the field keeps its name."
+        },
+        "fallbacks": [
+          {
+            "kind": "position",
+            "value": ":nth-match(a[href], button, input:not([type=hidden]), select, textarea, 3)",
+            "robustness_note": "Last-resort positional fallback (element order among interactive controls); brittle to any layout/ordering change — tried only if every other candidate fails."
+          }
+        ]
+      },
+      "input_param": "initial_deposit",
+      "literal_value": null,
+      "output_field": null,
+      "checkpoint": null,
+      "risky": false
+    },
+    {
+      "step_id": "step-5",
+      "action": "click",
+      "description": "Click Continue.",
+      "locator": {
+        "primary": {
+          "kind": "css",
+          "value": "input[type=\"submit\"][value=\"Continue\"]",
+          "robustness_note": "Matches the button's own value/label; breaks only if that copy changes."
+        },
+        "fallbacks": [
+          {
+            "kind": "text",
+            "value": "Continue",
+            "robustness_note": "Falls back to visible text if the primary attribute disappears."
+          },
+          {
+            "kind": "position",
+            "value": ":nth-match(a[href], button, input:not([type=hidden]), select, textarea, 4)",
+            "robustness_note": "Last-resort positional fallback (element order among interactive controls); brittle to any layout/ordering change — tried only if every other candidate fails."
+          }
+        ]
+      },
+      "input_param": null,
+      "literal_value": null,
+      "output_field": null,
+      "checkpoint": null,
+      "risky": false
+    },
+    {
+      "step_id": "step-6",
+      "action": "click",
+      "description": "Click Confirm and Open Account.",
+      "locator": {
+        "primary": {
+          "kind": "css",
+          "value": "input[type=\"submit\"][value=\"Confirm and Open Account\"]",
+          "robustness_note": "Matches the button's own value/label; breaks only if that copy changes."
+        },
+        "fallbacks": [
+          {
+            "kind": "text",
+            "value": "Confirm and Open Account",
+            "robustness_note": "Falls back to visible text if the primary attribute disappears."
+          },
+          {
+            "kind": "position",
+            "value": ":nth-match(a[href], button, input:not([type=hidden]), select, textarea, 2)",
+            "robustness_note": "Last-resort positional fallback (element order among interactive controls); brittle to any layout/ordering change — tried only if every other candidate fails."
+          }
+        ]
+      },
+      "input_param": null,
+      "literal_value": null,
+      "output_field": null,
+      "checkpoint": null,
+      "risky": true
+    },
+    {
+      "step_id": "step-7",
+      "action": "extract",
+      "description": "Read New Account Number into output `new_account_number`.",
+      "locator": {
+        "primary": {
+          "kind": "text",
+          "value": "New Account Number",
+          "robustness_note": "Located by matching its row label in a 2-cell label/value table row — this app's convention for read-only fields. Breaks if the label copy changes."
+        },
+        "fallbacks": [
+          {
+            "kind": "text",
+            "value": "New Account Number\tSUB-90001",
+            "robustness_note": "Falls back to the full row text if the label alone stops matching uniquely."
+          }
+        ]
+      },
+      "input_param": null,
+      "literal_value": null,
+      "output_field": "new_account_number",
+      "checkpoint": null,
+      "risky": false
+    }
+  ],
+  "success_checkpoint": {
+    "description": "Final page URL path is '/members/{member_id}/open-subaccount/confirm' and outputs [new_account_number] were read without error.",
+    "url_path_template": "/members/{member_id}/open-subaccount/confirm"
+  },
+  "provenance": {
+    "discovery_run_id": "20260813-235625",
+    "discovery_transcript_path": "evidence/discovery-run/20260813-235625/transcript.json",
+    "recorded_at": "2026-08-14T04:09:21.520415+00:00",
+    "model": "gpt-4o",
+    "distilled_by": "rule_based"
+  }
+}

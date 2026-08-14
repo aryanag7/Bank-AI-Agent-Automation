@@ -1,0 +1,25 @@
+{
+  "capability_id": "lookup-member-savings-balance",
+  "capability_version": "1.0.0",
+  "step_outcomes": [
+    {
+      "step_id": "step-1",
+      "action": "fill",
+      "locator_used": "css:input[name=\"member_id\"]",
+      "kind": "ok",
+      "detail": ""
+    },
+    {
+      "step_id": "step-2",
+      "action": "click",
+      "locator_used": "css:input[type=\"submit\"][value=\"Search\"]",
+      "kind": "ok",
+      "detail": ""
+    }
+  ],
+  "outcome": {
+    "status": "business_outcome",
+    "outcome": "permission_denied",
+    "detail": "New Search\n\nAccess Denied\n\nYou do not have permission to view member \"40•07\". This account is restricted. Contact a supervisor if you believe this is an error."
+  }
+}

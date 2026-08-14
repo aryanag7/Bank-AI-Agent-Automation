@@ -1,0 +1,24 @@
+<html>
+<head><title>Core Teller System - Confirm Sub-Account</title></head>
+<body>
+<p><a href="/members/{{ member.member_id }}">Back to Member</a></p>
+<h2>Confirm New Sub-Account</h2>
+<p>Please review before submitting. This action creates a new account and cannot be undone from this screen.</p>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><td>Member</td><td>{{ member.full_name }} ({{ member.member_id }})</td></tr>
+<tr><td>Account Type</td><td>{{ account_type }}</td></tr>
+<tr><td>Initial Deposit</td><td>${{ initial_deposit }}</td></tr>
+</table>
+<form method="post" action="/members/{{ member.member_id }}/open-subaccount/confirm">
+<input type="hidden" name="account_type" value="{{ account_type }}">
+<input type="hidden" name="initial_deposit" value="{{ initial_deposit }}">
+<p>
+<input type="submit" value="Confirm and Open Account"
+{% if confirm_dialog_fault %}
+onclick="return confirm('Are you sure you want to open this account?');"
+{% endif %}
+>
+</p>
+</form>
+</body>
+</html>

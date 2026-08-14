@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+*.egg-info/
+.DS_Store
+
+# secrets
+.env.local
+
+# working notes for Claude Code, not a project deliverable
+CLAUDE.md
+
+# /evidence/ and /capabilities/ are deliverables (assignment §6) — tracked, not ignored.

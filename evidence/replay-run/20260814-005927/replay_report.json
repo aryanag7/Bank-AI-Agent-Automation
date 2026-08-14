@@ -1,0 +1,11 @@
+{
+  "capability_id": "lookup-member-savings-balance",
+  "capability_version": "1.0.0",
+  "step_outcomes": [],
+  "outcome": {
+    "status": "blocked",
+    "reason": "path_not_allowlisted",
+    "step_id": "checkpoint",
+    "detail": "'/members/{member_id}' is not under any allowed path prefix ['/login', '/search']"
+  }
+}
